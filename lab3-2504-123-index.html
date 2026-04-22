@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="css/lab3-2504-123-index.css">
+<title>图书商城</title>
+</head>
+<body>
+
+<!-- 登录弹窗 -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <div id="loginForm">
+      <h3>账号登录</h3>
+      <input type="text" id="username" placeholder="用户名">
+      <input type="password" id="password" placeholder="密码">
+      <button onclick="login()">登 录</button>
+      <p><a href="javascript:showReg()">立即注册</a></p>
+    </div>
+    <div id="regForm" style="display:none">
+      <h3>用户注册</h3>
+      <input type="text" id="rUser" placeholder="用户名">
+      <input type="password" id="rPwd" placeholder="密码">
+      <button onclick="register()">注 册</button>
+      <p><a href="javascript:showLogin()">返回登录</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- 头部固定导航 -->
+<header>
+  <div class="logo">BOOK商城</div>
+  <nav>
+    <ul>
+      <li><a href="#">首页</a></li>
+      <li><a href="#">图书分类</a></li>
+      <li><a href="#">热门推荐</a></li>
+      <li><a href="#">新书上市</a></li>
+      <li><a href="javascript:openLogin()">登录</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- 主体三栏布局 -->
+<div class="container">
+  <!-- 左侧分类栏 -->
+  <aside class="left">
+    <h3>图书分类</h3>
+    <ul>
+      <li>计算机</li>
+      <li>文学</li>
+      <li>历史</li>
+      <li>少儿</li>
+      <li>考试</li>
+    </ul>
+  </aside>
+
+  <!-- 中间内容栏 -->
+  <main class="center">
+    <!-- 主图书展示 -->
+    <div class="book">
+      <img src="img/1.jpg" alt="主图书">
+      <div class="info">图书详情介绍</div>
+    </div>
+
+    <!-- 热门推荐（新增图片） -->
+    <div class="hot">
+      <h3>热门推荐</h3>
+      <div class="hot-list">
+        <div class="hot-item">
+          <img src="img/2.jpg" alt="热门图书1">
+          <p>热门图书1</p>
+        </div>
+        <div class="hot-item">
+          <img src="img/3.jpg" alt="热门图书2">
+          <p>热门图书2</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 新书上市表格 -->
+    <table>
+      <tr><td>HTML权威指南</td><td>69元</td></tr>
+      <tr><td>CSS揭秘</td><td>79元</td></tr>
+      <tr><td>JavaScript高级</td><td>99元</td></tr>
+      <tr><td>Vue从入门到实战</td><td>89元</td></tr>
+    </table>
+  </main>
+
+  <!-- 右侧固定广告栏 -->
+  <aside class="right">
+    <h4>促销活动</h4>
+    <p>满100减20</p>
+    <p>会员8折</p>
+    <p>今日特惠</p>
+  </aside>
+</div>
+
+<script>
+function openLogin(){document.getElementById("loginModal").style.display="flex";}
+function showLogin(){document.getElementById("loginForm").style.display="block";document.getElementById("regForm").style.display="none";}
+function showReg(){document.getElementById("regForm").style.display="block";document.getElementById("loginForm").style.display="none";}
+function register(){
+  let user = document.getElementById("rUser").value;
+  let pwd = document.getElementById("rPwd").value;
+  if(user&&pwd){localStorage.setItem(user,pwd);alert("注册成功");showLogin();}
+}
+function login(){
+  let user = document.getElementById("username").value;
+  let pwd = document.getElementById("password").value;
+  if(localStorage.getItem(user)===pwd){alert("登录成功");document.getElementById("loginModal").style.display="none";}
+  else alert("账号或密码错误");
+}
+</script>
+</body>
+</html>
